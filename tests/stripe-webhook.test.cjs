@@ -45,7 +45,7 @@ function fixture() {
   };
   const db = {
     from(table) {
-      if (table === 'avatar_unlocks')
+      if (table === 'avatar_unlocks' || table === 'team_orders')
         return {
           update(row) {
             const filters = {};
@@ -87,6 +87,8 @@ function fixture() {
     process: { env: { STRIPE_WEBHOOK_SECRET: secret } },
     console: { error() {} },
     require(name) {
+      if (name === '@/lib/team-payment')
+        return { settleTeam: require('./team-helper.cjs').settleTeam };
       if (name === '@/lib/unlock')
         return { settleUnlock: require('./unlock-helper.cjs').settleUnlock };
       if (name === 'stripe')
@@ -254,4 +256,39 @@ test('signed one-off webhook settles only paid avatar orders and retries failed 
     user_id: 'owner',
     session_id: 'cs_one',
   });
+});
+
+test('team webhook matches the paid amount, session, owner, group size and order', async () => {
+  const f = fixture();
+  f.data = { paid_at: new Date().toISOString() };
+  const order = {
+    id: 'cs_team',
+    mode: 'payment',
+    metadata: {
+      user_id: 'owner',
+      price_type: 'team',
+      members: '6',
+      team_id: 'team1',
+    },
+    payment_status: 'unpaid',
+    payment_intent: 'pi_team',
+    amount_total: 999,
+    currency: 'usd',
+  };
+  const send = () => f.send('checkout.session.completed', order);
+  assert.equal(await send(), 200);
+  order.payment_status = 'paid';
+  assert.equal(await send(), 500);
+  assert.equal(f.calls.length, 0);
+  order.amount_total = 1999;
+  assert.equal(await send(), 200);
+  assert.equal(f.calls[0].table, 'team_orders');
+  assert.deepEqual(f.calls[0].filters, {
+    id: 'team1',
+    user_id: 'owner',
+    members: 6,
+    session_id: 'cs_team',
+    amount: 1999,
+  });
+  assert.equal(f.calls[0].row.payment_intent, 'pi_team');
 });

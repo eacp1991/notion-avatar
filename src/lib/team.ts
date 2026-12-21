@@ -10,3 +10,15 @@ export function teamSource(value: unknown): TeamSource {
     ? value
     : 'direct';
 }
+
+export function teamPrice(members: number) {
+  if (!Number.isInteger(members) || members < 2 || members > 15)
+    return undefined;
+  return teamPlans.find((plan) => members <= plan.seats);
+}
+export interface TeamOrder {
+  id: string;
+  members: number;
+  created_at: string;
+  paid_at: string | null;
+}

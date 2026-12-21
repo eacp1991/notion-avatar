@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { GetStaticPropsContext } from 'next';
 import Head from 'next/head';
 import Image from 'next/legacy/image';
-import Link from 'next/link';
+import TeamStudio from '@/components/TeamStudio';
+import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -18,7 +19,7 @@ import {
   getDefaultHreflangUrl,
 } from '@/lib/seo';
 import { event } from '@/lib/ga';
-import { teamPlans, teamSource } from '@/lib/team';
+import { teamSource } from '@/lib/team';
 import styles from '@/styles/Team.module.css';
 
 const teamMembers = [
@@ -63,8 +64,11 @@ export default function TeamPage() {
   const router = useRouter();
   const locale = router.locale || 'en';
   const source = teamSource(router.query.from);
-  const [seats, setSeats] = useState<number>();
-  const selected = teamPlans.find((plan) => plan.seats === seats);
+  const { user, isLoading } = useAuth();
+  const orderId =
+    typeof router.query.order === 'string' ? router.query.order : '';
+  const cancelId =
+    typeof router.query.cancel === 'string' ? router.query.cancel : '';
   const tracked = useRef(false);
   useEffect(() => {
     if (router.isReady && !tracked.current) {
@@ -97,53 +101,20 @@ export default function TeamPage() {
       </Head>
       <Header />
       <main className={styles.main}>
-        <div className={styles.hero}>
+        <div className={orderId ? styles.delivery : styles.hero}>
           <div className={styles.intro}>
-            <span className={styles.badge}>{t('soon')}</span>
-            <h1>{t('headline')}</h1>
-            <p>{t('intro')}</p>
+            <span className={styles.badge}>{t('badge')}</span>
+            <h1>{t(orderId ? 'order' : 'headline')}</h1>
+            {!orderId && <p>{t('intro')}</p>}
           </div>
-          <TeamExample />
-          <div className={styles.pricing}>
-            <fieldset>
-              <legend>{t('estimate')}</legend>
-              <div className="grid grid-cols-2 gap-3">
-                {teamPlans.map((plan) => (
-                  <label key={plan.seats} className={styles.plan}>
-                    <input
-                      type="radio"
-                      name="seats"
-                      value={plan.seats}
-                      checked={seats === plan.seats}
-                      onChange={() => {
-                        setSeats(plan.seats);
-                        event({
-                          action: 'team_plan_select',
-                          params: {
-                            team_source: source,
-                            language: locale,
-                            team_size: plan.seats,
-                          },
-                        });
-                      }}
-                    />
-                    <span>{t('people', { size: plan.seats })}</span>
-                    <strong>${plan.price.toFixed(2)}</strong>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <small role="status" className="block mt-3">
-              {selected
-                ? t('perPerson', {
-                    price: `$${(selected.price / selected.seats).toFixed(2)}`,
-                  })
-                : t('compare')}
-            </small>
-            <Link href="/ai-generator" className={styles.single}>
-              {t('single')} →
-            </Link>
-          </div>
+          {!orderId && <TeamExample />}
+          <TeamStudio
+            key={JSON.stringify([user?.id, orderId, cancelId])}
+            owner={user?.id}
+            loading={isLoading || !router.isReady}
+            orderId={orderId}
+            cancelId={cancelId}
+          />
         </div>
         <section className={styles.steps}>
           <h2>{t('how')}</h2>

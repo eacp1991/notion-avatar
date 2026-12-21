@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+import { settleTeam } from '@/lib/team-payment';
 import { settleUnlock } from '@/lib/unlock';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import Stripe from 'stripe';
@@ -89,6 +90,10 @@ async function fulfill(db: Store, session: Stripe.Checkout.Session) {
   const type = session.metadata?.price_type;
   if (!userId || !type) throw new Error('Missing checkout metadata');
   if (session.payment_status !== 'paid') return;
+  if (type === 'team') {
+    await settleTeam(db, session);
+    return;
+  }
   if (type === 'avatar') {
     await settleUnlock(db, session);
     return;

@@ -224,6 +224,16 @@ const PrivacyPolicy: NextPage = () => {
             </li>
             <li className="relative pl-6 text-gray-700">
               <span className="absolute left-0 text-black">•</span>
+              <strong className="text-black">Team orders</strong> temporarily
+              keep resized photos in this tab’s session storage during checkout.
+              Each is cleared after its portrait is saved. Google Gemini
+              processes each photo and uses the generated portraits for the
+              group image. Only the purchaser can retrieve the generated PNGs
+              for 30 days. The same hourly cleanup and account deletion rules
+              apply.
+            </li>
+            <li className="relative pl-6 text-gray-700">
+              <span className="absolute left-0 text-black">•</span>
               <strong className="text-black">
                 Third-Party AI Providers:
               </strong>{' '}

@@ -171,6 +171,7 @@ function generationPage({ isPaid, before, after, responses = [] }) {
   const React = require('react');
   const translation = { useTranslation: () => ({ t: (key) => key }) };
   const Result = load('src/components/AIGenerator/GeneratedResult.tsx', {
+    '@/components/TeamLink': { default: () => null },
     'react/jsx-runtime': require('react/jsx-runtime'),
     'next-i18next': translation,
   }).default;

@@ -1,3 +1,4 @@
+import TeamLink from '@/components/TeamLink';
 import { useTranslation } from 'next-i18next';
 import type { AIGenerationResult } from '@/types/ai';
 
@@ -150,6 +151,7 @@ export default function GeneratedResult({
       >
         {t('ai.tryAgain')}
       </button>
+      <TeamLink source="result" />
     </div>
   );
 }

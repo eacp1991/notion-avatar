@@ -1,3 +1,4 @@
+import TeamLink from '@/components/TeamLink';
 import { useState, useMemo } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
@@ -121,6 +122,7 @@ export default function PricingPage() {
             onAuthRequired={() => setIsAuthModalOpen(true)}
           />
 
+          <TeamLink source="pricing" />
           {/* FAQ Section */}
           <div className="mt-20 max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold text-center mb-8">

@@ -322,6 +322,166 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/ai-generator" />
   </url>
   <url>
+    <loc>https://notion-avatar.app/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/zh/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/zh-TW/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/ja/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/ko/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/es/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/fr/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/de/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/pt/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
+    <loc>https://notion-avatar.app/ru/team</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notion-avatar.app/team" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://notion-avatar.app/zh/team" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://notion-avatar.app/zh-TW/team" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://notion-avatar.app/ja/team" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://notion-avatar.app/ko/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notion-avatar.app/es/team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://notion-avatar.app/fr/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://notion-avatar.app/de/team" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://notion-avatar.app/pt/team" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://notion-avatar.app/ru/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notion-avatar.app/team" />
+  </url>
+  <url>
     <loc>https://notion-avatar.app/pricing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

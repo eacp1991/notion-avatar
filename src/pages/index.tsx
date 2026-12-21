@@ -1,3 +1,4 @@
+import TeamLink from '@/components/TeamLink';
 import { useState, useEffect } from 'react';
 import type { GetStaticPropsContext, NextPage } from 'next';
 import Head from 'next/head';
@@ -250,6 +251,7 @@ const Home: NextPage = () => {
       <Header />
       <main className="my-5">
         <AvatarEditor />
+        <TeamLink source="home" />
         <section className="py-16 my-12">
           <div className="container mx-auto px-4 md:px-8">
             <h2 className="text-2xl font-bold text-center mb-12 text-gray-900 ">

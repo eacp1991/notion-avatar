@@ -9,9 +9,9 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FaviconLinks from '@/components/SEO/FaviconLinks';
-import hood from '@/components/AIGenerator/gallery/hood.png';
-import profile from '@/components/AIGenerator/gallery/profile.webp';
-import curls from '@/components/AIGenerator/gallery/curls.webp';
+import star from '@/components/AIGenerator/gallery/star.webp';
+import headphones from '@/components/AIGenerator/gallery/headphones.webp';
+import hoops from '@/components/AIGenerator/gallery/hoops.webp';
 import {
   getCanonicalUrl,
   getHreflangLinks,
@@ -21,9 +21,14 @@ import { event } from '@/lib/ga';
 import { teamPlans, teamSource } from '@/lib/team';
 import styles from '@/styles/Team.module.css';
 
+const teamMembers = [
+  { name: 'Alex', portrait: star },
+  { name: 'Kai', portrait: headphones },
+  { name: 'Sam', portrait: hoops },
+];
+
 function TeamExample() {
   const { t } = useTranslation('team');
-  const [photos, setPhotos] = useState(false);
   return (
     <figure className={styles.example}>
       <div className={styles.sheet}>
@@ -31,46 +36,22 @@ function TeamExample() {
           <span aria-hidden="true">✳︎</span> Pine Studio
         </div>
         <div className="grid grid-cols-3 gap-2">
-          {[profile, hood, curls].map((image, index) => {
-            const number = [2, 1, 3][index];
-            const src = photos
-              ? `https://uclqvnpqvartezdtmgpn.supabase.co/storage/v1/object/public/static-resource/ai-image-demo${number}-original.png`
-              : image.src;
-            return (
-              <div key={image.src} className="text-center">
-                <div className="relative aspect-square rounded-lg overflow-hidden">
-                  <Image
-                    key={src}
-                    className={
-                      !photos && image === hood ? styles.hood : undefined
-                    }
-                    src={src}
-                    alt={`${t(photos ? 'photos' : 'avatars')} ${index + 1}`}
-                    layout="fill"
-                    objectFit="cover"
-                    unoptimized
-                    priority={!photos}
-                  />
-                </div>
-                <span className={styles.person}>
-                  {['Alex', 'Kai', 'Sam'][index]}
-                </span>
+          {teamMembers.map(({ name, portrait }) => (
+            <div key={name} className="text-center">
+              <div className="relative aspect-square">
+                <Image
+                  src={portrait}
+                  alt=""
+                  layout="fill"
+                  objectFit="contain"
+                  unoptimized
+                  priority
+                />
               </div>
-            );
-          })}
+              <span className={styles.person}>{name}</span>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className={styles.toggle}>
-        {[false, true].map((show) => (
-          <button
-            key={String(show)}
-            type="button"
-            aria-pressed={photos === show}
-            onClick={() => setPhotos(show)}
-          >
-            {t(show ? 'photos' : 'avatars')}
-          </button>
-        ))}
       </div>
       <figcaption>{t('example')}</figcaption>
     </figure>

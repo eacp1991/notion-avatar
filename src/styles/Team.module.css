@@ -87,19 +87,6 @@
   display: block;
   margin-top: 9px;
 }
-.toggle {
-  display: inline-flex;
-  padding: 4px;
-  background: #efeee8;
-  border-radius: 30px;
-  margin-bottom: 10px;
-}
-.toggle button {
-  border-radius: 24px;
-  padding: 7px 18px;
-  font-size: 14px;
-}
-.toggle [aria-pressed='true'],
 .email button {
   background: #191918;
   color: white;
@@ -252,14 +239,8 @@
   .plan strong {
     font-size: 21px;
   }
-  .toggle button {
-    padding: 6px 13px;
-  }
 }
 
-.hood {
-  transform: scale(1.27) translateY(-4%);
-}
 .intro h1:lang(zh) {
   word-break: keep-all;
 }

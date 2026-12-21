@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GetStaticPropsContext } from 'next';
 import Head from 'next/head';
 import Image from 'next/legacy/image';
@@ -58,67 +58,28 @@ function TeamExample() {
   );
 }
 
-export default function TeamPage({ demo }: { demo: boolean }) {
+export default function TeamPage() {
   const { t } = useTranslation('team');
   const router = useRouter();
   const locale = router.locale || 'en';
   const source = teamSource(router.query.from);
   const [seats, setSeats] = useState<number>();
-  const [status, setStatus] = useState<
-    'idle' | 'sending' | 'joined' | 'error' | 'limit'
-  >('idle');
+  const selected = teamPlans.find((plan) => plan.seats === seats);
   const tracked = useRef(false);
   useEffect(() => {
-    if (!demo && router.isReady && !tracked.current) {
+    if (router.isReady && !tracked.current) {
       tracked.current = true;
       event({
         action: 'team_page_view',
         params: { team_source: source, language: locale },
       });
     }
-  }, [demo, router.isReady, source, locale]);
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!seats || status === 'sending' || status === 'joined') return;
-    if (demo) {
-      setStatus('joined');
-      return;
-    }
-    const form = new FormData(e.currentTarget);
-    setStatus('sending');
-    let response;
-    try {
-      response = await fetch('/api/team-waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: form.get('email'),
-          website: form.get('website'),
-          seats,
-          locale,
-          source,
-        }),
-      });
-    } catch {
-      setStatus('error');
-      return;
-    }
-    if (response.status !== 204) {
-      setStatus(response.status === 429 ? 'limit' : 'error');
-      return;
-    }
-    setStatus('joined');
-    event({
-      action: 'team_waitlist_submit',
-      params: { team_source: source, language: locale, team_size: seats },
-    });
-  };
+  }, [router.isReady, source, locale]);
   const canonical = getCanonicalUrl('/team', locale);
   return (
     <>
       <Head>
         <FaviconLinks />
-        {demo && <meta name="robots" content="noindex,nofollow" />}
         <title>{t('title')}</title>
         <meta name="description" content={t('intro')} />
         <meta property="og:title" content={t('title')} />
@@ -143,87 +104,45 @@ export default function TeamPage({ demo }: { demo: boolean }) {
             <p>{t('intro')}</p>
           </div>
           <TeamExample />
-          <div className={styles.signup}>
-            {status === 'joined' ? (
-              <div role="status" className={styles.success}>
-                <h2>✓ {t(demo ? 'done' : 'success')}</h2>
-                <p>{t(demo ? 'demo' : 'next')}</p>
-              </div>
-            ) : (
-              <form
-                method="post"
-                action={demo ? undefined : '/api/team-waitlist'}
-                onSubmit={submit}
-              >
-                <fieldset disabled={status === 'sending'}>
-                  <legend>{t('estimate')}</legend>
-                  <div className="grid grid-cols-2 gap-3">
-                    {teamPlans.map((plan) => (
-                      <label key={plan.seats} className={styles.plan}>
-                        <input
-                          type="radio"
-                          name="seats"
-                          required
-                          value={plan.seats}
-                          checked={seats === plan.seats}
-                          onChange={() => {
-                            setSeats(plan.seats);
-                            if (!demo)
-                              event({
-                                action: 'team_plan_select',
-                                params: {
-                                  team_size: plan.seats,
-                                  team_source: source,
-                                  language: locale,
-                                },
-                              });
-                          }}
-                        />
-                        <span>{t('people', { size: plan.seats })}</span>
-                        <strong>{plan.price}</strong>
-                      </label>
-                    ))}
-                  </div>
-                  <input
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    hidden
-                  />
-                  <div className={styles.email}>
+          <div className={styles.pricing}>
+            <fieldset>
+              <legend>{t('estimate')}</legend>
+              <div className="grid grid-cols-2 gap-3">
+                {teamPlans.map((plan) => (
+                  <label key={plan.seats} className={styles.plan}>
                     <input
-                      required
-                      name={demo ? undefined : 'email'}
-                      readOnly={demo}
-                      value={demo ? 'demo@example.test' : undefined}
-                      type="email"
-                      aria-label={t('email')}
-                      placeholder={t('email')}
-                      maxLength={254}
-                      pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-                      autoComplete={demo ? 'off' : 'email'}
+                      type="radio"
+                      name="seats"
+                      value={plan.seats}
+                      checked={seats === plan.seats}
+                      onChange={() => {
+                        setSeats(plan.seats);
+                        event({
+                          action: 'team_plan_select',
+                          params: {
+                            team_source: source,
+                            language: locale,
+                            team_size: plan.seats,
+                          },
+                        });
+                      }}
                     />
-                    <button type="submit">
-                      {status === 'sending'
-                        ? t('sending')
-                        : t(demo ? 'try' : 'submit')}
-                    </button>
-                  </div>
-                </fieldset>
-                {(status === 'error' || status === 'limit') && (
-                  <div role="alert" className="text-red-700 my-2">
-                    {t(status)}
-                  </div>
-                )}
-                <small>
-                  {t(demo ? 'demo' : 'notice')}{' '}
-                  <Link href="/privacy-policy" className="underline">
-                    {t('privacy')}
-                  </Link>
-                </small>
-              </form>
-            )}
+                    <span>{t('people', { size: plan.seats })}</span>
+                    <strong>${plan.price.toFixed(2)}</strong>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <small role="status" className="block mt-3">
+              {selected
+                ? t('perPerson', {
+                    price: `$${(selected.price / selected.seats).toFixed(2)}`,
+                  })
+                : t('compare')}
+            </small>
+            <Link href="/ai-generator" className={styles.single}>
+              {t('single')} →
+            </Link>
           </div>
         </div>
         <section className={styles.steps}>
@@ -236,9 +155,6 @@ export default function TeamPage({ demo }: { demo: boolean }) {
               </li>
             ))}
           </ol>
-          <Link href="/ai-generator" className="underline underline-offset-4">
-            {t('single')} →
-          </Link>
         </section>
       </main>
       <Footer />
@@ -249,9 +165,6 @@ export default function TeamPage({ demo }: { demo: boolean }) {
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
   return {
     props: {
-      demo:
-        process.env.VERCEL_ENV === 'preview' ||
-        process.env.TEAM_WAITLIST_ENABLED !== 'true',
       ...(await serverSideTranslations(locale || 'en', ['common', 'team'])),
     },
   };

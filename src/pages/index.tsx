@@ -416,7 +416,7 @@ const Home: NextPage = () => {
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
   return {
     props: {
-      ...(await serverSideTranslations(locale || 'en', [`common`])),
+      ...(await serverSideTranslations(locale || 'en', ['common', 'team'])),
     },
   };
 }

@@ -248,14 +248,6 @@ const PrivacyPolicy: NextPage = () => {
           <ul className="list-none pl-5 mb-6 space-y-4">
             <li className="relative pl-6">
               <span className="absolute left-0 text-black">•</span>
-              <strong>Team early access.</strong> If you sign up, we store your
-              email, preferred team size, language and referral page for up to
-              90 days to measure interest and contact you about the pilot. We
-              use a temporary identifier derived from your network address to
-              limit spam. Contact us below to withdraw your request.
-            </li>
-            <li className="relative pl-6">
-              <span className="absolute left-0 text-black">•</span>
               <strong className="text-black">Usage Data:</strong> We use
               analytics tools to collect anonymous information about how users
               interact with our website. This includes:

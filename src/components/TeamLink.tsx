@@ -9,7 +9,7 @@ export default function TeamLink({
 }: {
   source: Exclude<TeamSource, 'direct'>;
 }) {
-  const { t, i18n } = useTranslation('common');
+  const { t, i18n } = useTranslation('team');
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = container.current;
@@ -51,7 +51,7 @@ export default function TeamLink({
         }
         className="inline-flex items-center gap-3 border-b-2 border-yellow-400 pb-1 hover:bg-yellow-100"
       >
-        {t('teamEarlyAccess')}
+        {t('entry')}
         <span aria-hidden="true">{source === 'result' ? '↗' : '→'}</span>
       </Link>
     </div>
